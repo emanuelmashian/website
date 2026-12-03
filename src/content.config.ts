@@ -9,6 +9,7 @@ const essays = defineCollection({
     description: z.string().optional(),
     status: z.string().optional(),
     sample: z.boolean().optional(),
+    poem: z.boolean().optional(),
   }),
 });
 

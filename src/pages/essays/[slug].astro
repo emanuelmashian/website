@@ -35,8 +35,13 @@ const dateLabel = essay.data.date.toLocaleDateString('en-US', {
     <h1>{essay.data.title}</h1>
     <p class="meta">
       <time datetime={essay.data.date.toISOString()}>{dateLabel}</time>
+      {essay.data.poem ? ' · Poem' : ''}
       {essay.data.status ? ` · ${essay.data.status}` : ''}
     </p>
-    <Content />
+    {essay.data.poem ? (
+      <div class="poem">{essay.body}</div>
+    ) : (
+      <Content />
+    )}
   </article>
 </Layout>

@@ -29,7 +29,7 @@ const essays = realEssays.length > 0 ? realEssays : allEssays;
                 timeZone: 'UTC', // date-only frontmatter is midnight UTC
               })}
             </time>
-            {essay.data.sample ? ' · Sample essay' : ''}
+            {essay.data.poem ? ' · Poem' : ''}{essay.data.sample ? ' · Sample essay' : ''}
             {essay.data.description ? ` — ${essay.data.description}` : ''}
           </span>
         </li>
