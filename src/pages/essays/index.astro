@@ -2,9 +2,11 @@
 import Layout from '../../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
 import { withBase } from '../../lib/base';
-const essays = (await getCollection('essays')).sort(
+const allEssays = (await getCollection('essays')).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
 );
+const realEssays = allEssays.filter((essay) => !essay.data.sample);
+const essays = realEssays.length > 0 ? realEssays : allEssays;
 ---
 
 <Layout title="Essays" description="Essays and opinions by Emanuel Mashian.">
@@ -24,7 +26,7 @@ const essays = (await getCollection('essays')).sort(
                 year: 'numeric',
                 month: 'long',
                 day: 'numeric',
-                timeZone: 'America/Los_Angeles',
+                timeZone: 'UTC', // date-only frontmatter is midnight UTC
               })}
             </time>
             {essay.data.sample ? ' · Sample essay' : ''}

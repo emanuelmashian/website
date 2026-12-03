@@ -21,7 +21,7 @@ const dateLabel = essay.data.date.toLocaleDateString('en-US', {
   year: 'numeric',
   month: 'long',
   day: 'numeric',
-  timeZone: 'America/Los_Angeles',
+  timeZone: 'UTC', // date-only frontmatter is midnight UTC
 });
 ---
 
