@@ -4,8 +4,9 @@ interface Props {
   description?: string;
 }
 
+import { withBase } from '../lib/base';
+
 const { title, description = "Emanuel Mashian's personal website and essays." } = Astro.props;
-const base = import.meta.env.BASE_URL;
 const pageTitle = title.includes('Emanuel Mashian') ? title : `${title} — Emanuel Mashian`;
 ---
 
@@ -16,18 +17,18 @@ const pageTitle = title.includes('Emanuel Mashian') ? title : `${title} — Eman
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
-    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
-    <link rel="icon" href={`${base}favicon.ico`} />
+    <link rel="icon" type="image/svg+xml" href={`${withBase('favicon.svg')}`} />
+    <link rel="icon" href={`${withBase('favicon.ico')}`} />
     <title>{pageTitle}</title>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>
     <header>
-      <p class="site-name"><a href={base}>Emanuel Mashian</a></p>
+      <p class="site-name"><a href={withBase()}>Emanuel Mashian</a></p>
       <nav aria-label="Main">
-        <a href={base}>Home</a>
-        <a href={`${base}essays/`}>Essays</a>
-        <a href={`${base}about/`}>About</a>
+        <a href={withBase()}>Home</a>
+        <a href={`${withBase('essays/')}`}>Essays</a>
+        <a href={`${withBase('about/')}`}>About</a>
       </nav>
     </header>
     <main id="main">

@@ -1,8 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
-
-const base = import.meta.env.BASE_URL;
+import { withBase } from '../../lib/base';
 const essays = (await getCollection('essays')).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
 );
@@ -18,7 +17,7 @@ const essays = (await getCollection('essays')).sort(
     <ul class="card-list">
       {essays.map((essay) => (
         <li>
-          <a href={`${base}essays/${essay.id}/`}>{essay.data.title}</a>
+          <a href={`${withBase(`essays/${essay.id}/`)}`}>{essay.data.title}</a>
           <span class="meta">
             <time datetime={essay.data.date.toISOString()}>
               {essay.data.date.toLocaleDateString('en-US', {

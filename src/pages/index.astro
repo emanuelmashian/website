@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
-const base = import.meta.env.BASE_URL;
+import { withBase } from '../lib/base';
 ---
 
 <Layout title="Home" description="The personal website of Emanuel Mashian — essays and notes.">
@@ -10,7 +10,7 @@ const base = import.meta.env.BASE_URL;
     A simple place for my writing and for the websites I build. The type is large so the pages are easy to read.
   </p>
   <p>
-    Start with the <a href={`${base}essays/`}>essays</a>, or read a little
-    <a href={`${base}about/`}>about this site</a>.
+    Start with the <a href={`${withBase('essays/')}`}>essays</a>, or read a little
+    <a href={`${withBase('about/')}`}>about this site</a>.
   </p>
 </Layout>
