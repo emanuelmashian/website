@@ -1,0 +1,42 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const essays = await getCollection('essays');
+  return essays.map((essay) => ({
+    params: { slug: essay.id },
+    props: { essay },
+  }));
+}
+
+interface Props {
+  essay: CollectionEntry<'essays'>;
+}
+
+const { essay } = Astro.props;
+const { Content } = await render(essay);
+const dateLabel = essay.data.date.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  timeZone: 'America/Los_Angeles',
+});
+---
+
+<Layout title={essay.data.title} description={essay.data.description ?? essay.data.title}>
+  {essay.data.sample && (
+    <p class="sample-banner" role="note">
+      This is a sample essay. It is only here to show how writing appears on this site. It is not one of Emanuel’s published opinions.
+    </p>
+  )}
+  <article>
+    <h1>{essay.data.title}</h1>
+    <p class="meta">
+      <time datetime={essay.data.date.toISOString()}>{dateLabel}</time>
+      {essay.data.status ? ` · ${essay.data.status}` : ''}
+    </p>
+    <Content />
+  </article>
+</Layout>
