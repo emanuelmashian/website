@@ -2,6 +2,12 @@
 title: "The Wall"
 date: 2026-12-03
 description: A photograph of a baby in his mother's arms, and the Tehran yard wall that stood behind them.
+robai: |
+  دیواری بود و پدری سخت‌تر از سنگ
+  همسایه به پنجره زد، او زد به درنگ
+  آجر به آجر، پنجره را بست و بگفت:
+  «دیوار بلندتر شد، این نیست جنگ»
+robaiCredit: "Robai by Grok Bot"
 ---
 
 ![Emanuel at about one year old in his mother's arms, in front of the yard wall of the Tehran house](/website/images/the-wall.jpg)

@@ -43,5 +43,16 @@ const dateLabel = essay.data.date.toLocaleDateString('en-US', {
     ) : (
       <Content />
     )}
+    {essay.data.robai && (
+      <>
+        <hr class="robai-sep" />
+        <figure class="robai" lang="fa" dir="rtl">
+          <div class="robai-lines">{essay.data.robai.trim()}</div>
+          {essay.data.robaiCredit && (
+            <figcaption dir="ltr" lang="en">{essay.data.robaiCredit}</figcaption>
+          )}
+        </figure>
+      </>
+    )}
   </article>
 </Layout>
