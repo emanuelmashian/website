@@ -9,9 +9,9 @@ const realEssays = allEssays.filter((essay) => !essay.data.sample);
 const essays = realEssays.length > 0 ? realEssays : allEssays;
 ---
 
-<Layout title="Essays" description="Essays and opinions by Emanuel Mashian.">
+<Layout title="Essays" description="Essays and poems by Emanuel Mashian, and poems written by Grok Bot at his request.">
   <h1>Essays</h1>
-  <p class="lede">Short pieces of writing. Newest first.</p>
+  <p class="lede">Short pieces of writing. Newest first. Poems by Grok Bot are labeled as such.</p>
 
   {essays.length === 0 ? (
     <p>No essays yet.</p>
@@ -19,7 +19,11 @@ const essays = realEssays.length > 0 ? realEssays : allEssays;
     <ul class="card-list">
       {essays.map((essay) => (
         <li>
-          <a href={`${withBase(`essays/${essay.id}/`)}`}>{essay.data.title}</a>
+          <a
+            href={`${withBase(`essays/${essay.id}/`)}`}
+            lang={essay.data.lang}
+            dir={essay.data.dir}
+          >{essay.data.title}</a>
           <span class="meta">
             <time datetime={essay.data.date.toISOString()}>
               {essay.data.date.toLocaleDateString('en-US', {
@@ -29,7 +33,7 @@ const essays = realEssays.length > 0 ? realEssays : allEssays;
                 timeZone: 'UTC', // date-only frontmatter is midnight UTC
               })}
             </time>
-            {essay.data.poem ? ' · Poem' : ''}{essay.data.sample ? ' · Sample essay' : ''}
+            {essay.data.poem ? ' · Poem' : ''}{essay.data.author ? ` · by ${essay.data.author}` : ''}{essay.data.sample ? ' · Sample essay' : ''}
             {essay.data.description ? ` — ${essay.data.description}` : ''}
           </span>
         </li>

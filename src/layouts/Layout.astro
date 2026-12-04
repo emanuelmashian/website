@@ -198,10 +198,67 @@ const pageTitle = title.includes('Emanuel Mashian') ? title : `${title} — Eman
 
   article :where(p, li, h2, h3) { max-width: 100%; }
 
+  .subtitle {
+    margin: -0.35rem 0 0.6rem;
+    color: var(--muted);
+    font-size: 1.15rem;
+    font-style: italic;
+    font-weight: normal;
+  }
+
+  .byline {
+    margin: 0 0 0.75rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+
+  .credit-note {
+    color: var(--muted);
+    font-style: italic;
+    margin: 0 0 1.5rem;
+  }
+  .credit-note p { margin: 0 0 0.5rem; }
+  .credit-note p[lang="fa"] {
+    font-family: 'Vazirmatn', 'Noto Naskh Arabic', 'Geeza Pro', Tahoma, serif;
+    font-size: 1.1rem;
+  }
+
+  .after-note {
+    color: var(--muted);
+    font-style: italic;
+    margin: 1.5rem 0 0;
+    font-size: 1rem;
+  }
+
+  .companion {
+    margin: 2rem 0 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+  }
+
+  h1[lang="fa"] {
+    font-family: 'Vazirmatn', 'Noto Naskh Arabic', 'Geeza Pro', Tahoma, serif;
+  }
+
+  .article-fa h1,
+  .article-fa .subtitle,
+  .article-fa .byline,
+  .article-fa .meta,
+  .article-fa .credit-note {
+    text-align: center;
+  }
+
   .poem {
     white-space: pre-line;
     font-size: 1.05rem;
     margin: 0;
+  }
+
+  .poem-fa {
+    font-family: 'Vazirmatn', 'Noto Naskh Arabic', 'Geeza Pro', Tahoma, serif;
+    font-size: 1.3rem;
+    line-height: 2.05;
+    text-align: center;
   }
 
   article img {

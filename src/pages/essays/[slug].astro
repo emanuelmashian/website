@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import { getCollection, render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
+import { withBase } from '../../lib/base';
 
 export async function getStaticPaths() {
   const essays = await getCollection('essays');
@@ -23,6 +24,7 @@ const dateLabel = essay.data.date.toLocaleDateString('en-US', {
   day: 'numeric',
   timeZone: 'UTC', // date-only frontmatter is midnight UTC
 });
+const isRtl = essay.data.dir === 'rtl';
 ---
 
 <Layout title={essay.data.title} description={essay.data.description ?? essay.data.title}>
@@ -31,17 +33,50 @@ const dateLabel = essay.data.date.toLocaleDateString('en-US', {
       This is a sample essay. It is only here to show how writing appears on this site. It is not one of Emanuel’s published opinions.
     </p>
   )}
-  <article>
-    <h1>{essay.data.title}</h1>
+  <article class:list={[isRtl && 'article-fa']}>
+    <h1 lang={essay.data.lang} dir={essay.data.dir}>{essay.data.title}</h1>
+    {essay.data.subtitle && (
+      <p class="subtitle">{essay.data.subtitle}</p>
+    )}
+    {essay.data.author && (
+      <p class="byline">by {essay.data.author}</p>
+    )}
     <p class="meta">
       <time datetime={essay.data.date.toISOString()}>{dateLabel}</time>
       {essay.data.poem ? ' · Poem' : ''}
       {essay.data.status ? ` · ${essay.data.status}` : ''}
     </p>
+    {essay.data.creditNote && (
+      <div class="credit-note" role="note">
+        <p>{essay.data.creditNote}</p>
+        {essay.data.creditNoteFa && (
+          <p lang="fa" dir="rtl">{essay.data.creditNoteFa}</p>
+        )}
+      </div>
+    )}
     {essay.data.poem ? (
-      <div class="poem">{essay.body}</div>
+      <div
+        class:list={['poem', isRtl && 'poem-fa']}
+        lang={essay.data.lang}
+        dir={essay.data.dir}
+      >{essay.body?.trim()}</div>
     ) : (
       <Content />
+    )}
+    {essay.data.afterNote && (
+      <p class="after-note" lang="en" dir="ltr">{essay.data.afterNote}</p>
+    )}
+    {essay.data.companionSlug && (
+      <p class="companion" lang="en" dir="ltr">
+        A companion poem:{' '}
+        <a
+          href={`${withBase(`essays/${essay.data.companionSlug}/`)}`}
+          lang={essay.data.companionLang}
+          dir={essay.data.companionLang === 'fa' ? 'rtl' : undefined}
+        >
+          {essay.data.companionTitle ?? essay.data.companionSlug}
+        </a>
+      </p>
     )}
     {essay.data.robai && (
       <>

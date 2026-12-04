@@ -12,6 +12,16 @@ const essays = defineCollection({
     poem: z.boolean().optional(),
     robai: z.string().optional(),
     robaiCredit: z.string().optional(),
+    author: z.string().optional(),
+    subtitle: z.string().optional(),
+    lang: z.string().optional(),
+    dir: z.enum(['ltr', 'rtl']).optional(),
+    creditNote: z.string().optional(),
+    creditNoteFa: z.string().optional(),
+    afterNote: z.string().optional(),
+    companionSlug: z.string().optional(),
+    companionTitle: z.string().optional(),
+    companionLang: z.string().optional(),
   }),
 });
 
