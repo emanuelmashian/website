@@ -1,5 +1,5 @@
 ---
-title: "Learning to Lose"
+title: "Losing Chess"
 date: 2026-12-06
 description: Learning the rules of chess was easy. Learning to lose would take longer still.
 ---
