@@ -9,9 +9,9 @@ const realEssays = allEssays.filter((essay) => !essay.data.sample);
 const essays = realEssays.length > 0 ? realEssays : allEssays;
 ---
 
-<Layout title="Writings" description="Stories, essays, and poems by Emanuel Mashian, and poems written by Grok Bot at his request.">
+<Layout title="Writings" description="Stories, essays, and poems by Emanuel Mashian, co-written with Grok Bot.">
   <h1>Writings</h1>
-  <p class="lede">Short pieces of writing. Newest first. Poems by Grok Bot are labeled as such.</p>
+  <p class="lede">Stories, essays, and poems by Emanuel Mashian, co-written with Grok Bot. Newest first. Poems written entirely by Grok Bot are labeled as such.</p>
 
   {essays.length === 0 ? (
     <p>No writings yet.</p>
