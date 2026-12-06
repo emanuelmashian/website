@@ -6,7 +6,7 @@ interface Props {
 
 import { withBase } from '../lib/base';
 
-const { title, description = "Emanuel Mashian's personal website and essays." } = Astro.props;
+const { title, description = "Emanuel Mashian's personal website and writings." } = Astro.props;
 const pageTitle = title.includes('Emanuel Mashian') ? title : `${title} — Emanuel Mashian`;
 ---
 
@@ -27,7 +27,7 @@ const pageTitle = title.includes('Emanuel Mashian') ? title : `${title} — Eman
       <p class="site-name"><a href={withBase()}>Emanuel Mashian</a></p>
       <nav aria-label="Main">
         <a href={withBase()}>Home</a>
-        <a href={`${withBase('essays/')}`}>Essays</a>
+        <a href={`${withBase('essays/')}`}>Writings</a>
         <a href={`${withBase('about/')}`}>About</a>
       </nav>
     </header>

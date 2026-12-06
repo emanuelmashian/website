@@ -9,12 +9,12 @@ const realEssays = allEssays.filter((essay) => !essay.data.sample);
 const essays = realEssays.length > 0 ? realEssays : allEssays;
 ---
 
-<Layout title="Essays" description="Essays and poems by Emanuel Mashian, and poems written by Grok Bot at his request.">
-  <h1>Essays</h1>
+<Layout title="Writings" description="Stories, essays, and poems by Emanuel Mashian, and poems written by Grok Bot at his request.">
+  <h1>Writings</h1>
   <p class="lede">Short pieces of writing. Newest first. Poems by Grok Bot are labeled as such.</p>
 
   {essays.length === 0 ? (
-    <p>No essays yet.</p>
+    <p>No writings yet.</p>
   ) : (
     <ul class="card-list">
       {essays.map((essay) => (
