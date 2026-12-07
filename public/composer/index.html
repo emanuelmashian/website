@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b57d0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Composer</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="topbar">
+  <button id="playBtn" class="primary play" aria-label="Play">▶ Play</button>
+  <button id="stopBtn" aria-label="Stop">■ Stop</button>
+  <button id="undoBtn" aria-label="Undo last change">↶ Undo</button>
+</header>
+
+<section class="sheet card" aria-label="Your song">
+  <div class="sheet-head">
+    <h1 id="songTitle">My song</h1>
+    <p id="songInfo" class="muted"></p>
+  </div>
+  <div id="notation" aria-label="Sheet music. Tap a note to change it."></div>
+</section>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" data-tab="melody"><span aria-hidden="true">🎹</span>Melody</button>
+  <button role="tab" data-tab="harmony"><span aria-hidden="true">🎶</span>Chords</button>
+  <button role="tab" data-tab="sound"><span aria-hidden="true">🔊</span>Sound</button>
+  <button role="tab" data-tab="save"><span aria-hidden="true">💾</span>Save</button>
+  <button role="tab" data-tab="help"><span aria-hidden="true">❓</span>Help</button>
+</nav>
+
+<main>
+  <!-- MELODY -->
+  <section id="tab-melody" class="panel" role="tabpanel">
+    <div class="row2">
+      <label>Key<select id="keySel"></select></label>
+      <label>Beats in a bar<select id="meterSel"><option value="4/4">4</option><option value="3/4">3</option></select></label>
+    </div>
+    <label class="block">Scale<select id="modeSel"></select></label>
+    <div class="seg four" id="methodSeg">
+      <button data-method="keys">✍️ Tap notes</button>
+      <button data-method="hum">🎤 Hum it</button>
+      <button data-method="write">✨ Write for me</button>
+      <button data-method="songs">📂 Songs</button>
+    </div>
+
+    <div id="m-keys" class="method">
+      <div id="selBox" class="selbox" hidden>
+        <p id="selText"></p>
+        <p class="muted small">Tap a key to change this note.</p>
+        <div class="grid3">
+          <button data-sel="up">▲ Higher</button>
+          <button data-sel="down">▼ Lower</button>
+          <button data-sel="delete">✕ Delete</button>
+          <button data-sel="longer">Longer</button>
+          <button data-sel="shorter">Shorter</button>
+          <button data-sel="done" class="primary">Done</button>
+        </div>
+        <div class="grid2">
+          <button data-sel="prev">◀ Previous note</button>
+          <button data-sel="next">Next note ▶</button>
+        </div>
+      </div>
+      <div class="seg two" id="padSeg">
+        <button data-pad="scale">Big notes</button>
+        <button data-pad="piano">Piano</button>
+      </div>
+      <div class="octave">
+        <button id="octDown" aria-label="Lower notes">◀ Lower</button>
+        <span id="octLabel"></span>
+        <button id="octUp" aria-label="Higher notes">Higher ▶</button>
+      </div>
+      <div id="pad"></div>
+      <p class="label">Note length</p>
+      <div class="seg five" id="durSeg">
+        <button data-dur="0.5">½</button>
+        <button data-dur="1">1</button>
+        <button data-dur="1.5">1½</button>
+        <button data-dur="2">2</button>
+        <button data-dur="4">4</button>
+      </div>
+      <p class="muted small center">beats</p>
+      <div class="grid3">
+        <button id="restBtn">Rest</button>
+        <button id="delLastBtn">⌫ Last</button>
+        <button id="clearBtn">Clear all</button>
+      </div>
+    </div>
+
+    <div id="m-hum" class="method">
+      <p>Hum or sing slowly, one note at a time. I will count you in, then listen.</p>
+      <button id="humBtn" class="primary huge">● Start singing</button>
+      <div id="humLive" class="humlive" hidden>
+        <div id="humCount" class="count"></div>
+        <div class="meter"><div id="humLevel"></div></div>
+        <div id="humNote" class="bignote">–</div>
+      </div>
+      <div class="seg two" id="snapSeg">
+        <button data-snap="1">Fit to key</button>
+        <button data-snap="0">Exact notes</button>
+      </div>
+      <div id="humResult" hidden>
+        <p id="humMsg"></p>
+        <div id="humPreview" class="preview"></div>
+        <div class="grid2">
+          <button id="humListen">▶ Listen</button>
+          <button id="humAgain">↻ Try again</button>
+          <button id="humUse" class="primary">✓ Use it</button>
+          <button id="humAdd">+ Add to end</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="m-write" class="method">
+      <p class="label">Mood</p>
+      <div class="seg four" id="moodSeg">
+        <button data-mood="calm">Calm</button>
+        <button data-mood="gentle">Gentle</button>
+        <button data-mood="happy">Happy</button>
+        <button data-mood="lively">Lively</button>
+      </div>
+      <p class="label">Length</p>
+      <div class="seg three" id="barsSeg">
+        <button data-bars="4">4 bars</button>
+        <button data-bars="8">8 bars</button>
+        <button data-bars="16">16 bars</button>
+      </div>
+      <p class="label">Shape</p>
+      <div class="seg two" id="formSeg">
+        <button data-form="aaba">Song (A A B A)</button>
+        <button data-form="qa">Question &amp; answer</button>
+      </div>
+      <button id="writeBtn" class="primary huge">✨ Write a melody for me</button>
+      <p class="muted small">Don't like it? Tap again for a new one, or Undo to go back.</p>
+    </div>
+
+    <div id="m-songs" class="method">
+      <p class="label">Songs to start from</p>
+      <div id="songList" class="list"></div>
+      <p class="label">My saved songs</p>
+      <div id="myList" class="list"></div>
+    </div>
+  </section>
+
+  <!-- HARMONY -->
+  <section id="tab-harmony" class="panel" role="tabpanel">
+    <button id="harmBtn" class="primary huge">🎶 Add harmony</button>
+    <div id="harmBody">
+      <p class="label">How often chords change</p>
+      <div class="seg two" id="everySeg">
+        <button data-every="bar">Once a bar</button>
+        <button data-every="half">More often</button>
+      </div>
+      <p class="label">Chords <span class="muted small">(tap one to change it)</span></p>
+      <div id="chordGrid" class="chordgrid"></div>
+      <div id="chordPick" class="selbox" hidden></div>
+      <p class="label">Chord style</p>
+      <div class="seg three" id="styleSeg">
+        <button data-style="held">Long</button>
+        <button data-style="pulse">On each beat</button>
+        <button data-style="broken">Broken</button>
+      </div>
+      <p class="label">Second voice</p>
+      <div class="seg three" id="secondSeg">
+        <button data-second="auto">Best fit</button>
+        <button data-second="third">Third below</button>
+        <button data-second="sixth">Sixth below</button>
+      </div>
+      <p class="muted small">Turn the parts on or off in <b>Sound</b>.</p>
+      <button id="harmOff">Remove harmony</button>
+    </div>
+  </section>
+
+  <!-- SOUND -->
+  <section id="tab-sound" class="panel" role="tabpanel">
+    <p class="label">Speed (beats per minute)</p>
+    <div class="tempo">
+      <button id="tempoDown" aria-label="Slower">− Slower</button>
+      <output id="tempoVal">90</output>
+      <button id="tempoUp" aria-label="Faster">Faster +</button>
+    </div>
+    <div class="seg two" id="loopSeg">
+      <button data-loop="0">Play once</button>
+      <button data-loop="1">Repeat</button>
+    </div>
+    <p class="label">Parts</p>
+    <div id="partList"></div>
+  </section>
+
+  <!-- SAVE -->
+  <section id="tab-save" class="panel" role="tabpanel">
+    <label class="block">Song name<input id="titleInput" type="text" maxlength="80" autocomplete="off"></label>
+    <button id="midiBtn" class="primary huge">⬇ Export MIDI (GarageBand)</button>
+    <button id="shareBtn" class="huge" hidden>📤 Share MIDI file…</button>
+    <button id="copyBtn" class="huge">📋 Copy song text</button>
+    <p class="muted small">Send the song text to Grok Bot to change or extend the song.</p>
+    <button id="keepBtn" class="huge">⭐ Save to My songs</button>
+    <p class="label">Load song text</p>
+    <button id="pasteBtn" class="huge">📥 Paste and load</button>
+    <textarea id="importText" rows="5" placeholder="Or paste song text here, then tap Load"></textarea>
+    <button id="importBtn">Load this text</button>
+    <details>
+      <summary>Show the song text</summary>
+      <textarea id="exportText" rows="10" readonly></textarea>
+    </details>
+    <button id="newBtn" class="danger">Start a new empty song</button>
+  </section>
+
+  <!-- HELP -->
+  <section id="tab-help" class="panel help" role="tabpanel">
+    <h2>How to use it</h2>
+    <p><b>1. Make a melody.</b> In <b>Melody</b>, choose one way:</p>
+    <ul>
+      <li><b>Tap notes</b>: pick a length, then tap notes. "Big notes" shows only the notes in your key.</li>
+      <li><b>Hum it</b>: tap Start, wait for the count, then hum slowly. Tap Stop. Keep it or try again.</li>
+      <li><b>Write for me</b>: choose a mood and tap the button. Tap again for a new idea.</li>
+      <li><b>Songs</b>: start from a song in the list.</li>
+    </ul>
+    <p><b>2. Fix a note.</b> Tap it in the sheet music. Then tap a key, or use Higher, Lower, Longer, Shorter or Delete.</p>
+    <p><b>3. Add harmony.</b> In <b>Chords</b>, tap Add harmony. Tap any chord to pick a different one.</p>
+    <p><b>4. Listen.</b> Tap Play at the top. In <b>Sound</b>, change the speed, turn parts on or off, and choose instruments.</p>
+    <p><b>5. Keep it.</b> Your song saves itself on this device. In <b>Save</b>, export a MIDI file for GarageBand, or copy the song text and send it to Grok Bot.</p>
+    <p><b>Made a mistake?</b> Tap <b>Undo</b> at the top. It works for everything.</p>
+    <p><b>No sound on iPhone?</b> Turn up the volume. If it is still quiet, turn off silent mode with the switch on the side of the phone.</p>
+    <p><b>GarageBand:</b> after Export MIDI, open GarageBand, and import the file (on iPhone, from the Files app). Each part comes in on its own track.</p>
+  </section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="vendor/abcjs-basic-min.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
