@@ -7,7 +7,7 @@ robai: |
   همسایه به پنجره زد و، او به درنگ
   آجر به آجر، پنجره را بست و بگفت:
   «دیوار بلندتر شده و، این شده جنگ»
-robaiCredit: "Robai by Grok Bot"
+robaiCredit: "Robai by Grok Bot and Emanuel Mashian"
 ---
 
 ![Emanuel at about one year old in his mother's arms, in front of the yard wall of the Tehran house](/website/images/the-wall.jpg)
