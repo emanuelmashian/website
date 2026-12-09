@@ -12,9 +12,7 @@ As I was about to leave Israel for America, he tried hard to persuade me to stay
 
 I left for California in 1977.
 
-My wedding was in August 1994. All of my siblings were alive then. Some of them came. Of my full siblings, Sinai, Parvaneh, and Soraya came. Hooshang, the oldest, the chess player, did not. Of my half siblings, Nazar and Pari came, while Touran, Khalil, and Abner did not.
-
-Koorosh came. He visited me here only once, and he stayed for about twenty days.
+Koorosh visited me here only once, for my wedding in August 1994, and he stayed for about twenty days.
 
 He was very moved by nature's power and beauty here. We took a trip up Highway 1 all the way to the Russian River, and he was particularly impressed by the setting of the Point Arena lighthouse.
 
